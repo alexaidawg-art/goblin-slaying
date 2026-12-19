@@ -121,11 +121,11 @@ export function TownScreen({ save, go }: { save: SaveState; go: (s: SaveState["s
       <button className="hotspot" style={{ left: "58%", top: "38%", width: "12%" }} data-testid="hotspot-smith" onClick={() => go("smith")}>Blacksmith</button>
       <button className="hotspot" style={{ left: "78%", top: "18%", width: "12%" }} data-testid="hotspot-caves" onClick={() => go("caves")}>Mines</button>
       <button className="hotspot" style={{ left: "20%", top: "26%", width: "11%" }} onClick={() => go("caves")}>West Adit</button>
-      <div className="dock">
-        <button onClick={() => go("guild")}>Guild Hall</button>
-        <button onClick={() => go("tavern")}>Tavern</button>
-        <button onClick={() => go("smith")}>Blacksmith</button>
-        <button onClick={() => go("caves")}>Caves</button>
+      <div className="dock" data-testid="town-dock">
+        <button data-testid="dock-guild" onClick={() => go("guild")}>Guild Hall</button>
+        <button data-testid="dock-tavern" onClick={() => go("tavern")}>Tavern</button>
+        <button data-testid="dock-smith" onClick={() => go("smith")}>Blacksmith</button>
+        <button data-testid="dock-caves" onClick={() => go("caves")}>Caves</button>
       </div>
       {save.log[0] && <p className="logline" data-testid="log-line" style={{ position: "absolute", left: 12, top: 12, zIndex: 2, maxWidth: "46%" }}>{save.log[0]}</p>}
     </div>
@@ -339,30 +339,57 @@ export function CaveScreen({
   const tint = depth >= 11 ? "hue-rotate(18deg) brightness(0.72)" : depth >= 7 ? "saturate(1.3) brightness(0.5)" : "brightness(0.58)";
   const living = mine?.guards.filter((g) => !g.dead && g.hp > 0) ?? [];
   const nem = living.find((g) => g.times_killed_player > 0);
+  const openVein = mine?.deposits.find((d) => !d.exhausted && d.hp > 0);
   return (
     <div className="cave" data-testid="cave-screen">
-      <img className="bg" src={asset(backgrounds.title)} alt="" style={{ objectFit: "cover", objectPosition: "18% 100%", filter: tint }} />
-      <img className="sprite" src={asset(propArt.cave)} alt="" style={{ position: "absolute", left: "1%", bottom: "4%", height: "22%", pointerEvents: "none", zIndex: 1 }} />
-      {mine?.deposits.map((d) => (
-        <Vein key={d.id} deposit={d} onMine={onMine} />
-      ))}
+      <div className="cave-map">
+        <img className="bg" src={asset(backgrounds.title)} alt="" style={{ objectFit: "cover", objectPosition: "18% 100%", filter: tint }} />
+        <img className="sprite" src={asset(propArt.cave)} alt="" style={{ position: "absolute", left: "1%", bottom: "4%", height: "22%", pointerEvents: "none", zIndex: 1 }} />
+        {mine?.deposits.map((d) => (
+          <Vein key={d.id} deposit={d} onMine={onMine} />
+        ))}
+      </div>
       <aside className="cave-panel">
         <h2>Depth {depth}</h2>
         <p>{THREAT_TEXT[mine?.threat ?? 0]}</p>
         <p className="logline" data-testid="log-line">{save.log[0]}</p>
         {nem && <p data-testid="nemesis-here"><strong>{goblinLabel(nem)}</strong> is waiting in this mine. Rank {nem.goblin_rank}, level {nem.goblin_level}.</p>}
         <p>{living.length ? `${living.length} ${RANK_NAMES[living[0]?.goblin_rank ?? 1] ?? "goblin"}${living.length === 1 ? "" : "s"} in the tunnels.` : "The tunnels are empty."}</p>
-        <div className="stack">
+        <div className="stack cave-actions">
           <button className="btn primary" data-testid="engage-btn" disabled={!living.length} onClick={onEngage}>
             {living.length ? "Engage warband" : "No warband"}
+          </button>
+          <button className="btn" data-testid="mine-btn" disabled={!openVein} onClick={() => openVein && onMine(openVein.id)}>
+            {openVein ? `Mine ${ORE_BY_ID[openVein.ore].name}` : "No open veins"}
           </button>
           <button className="btn" data-testid="chest-btn" onClick={onChest}>Open chest</button>
           <button className="btn" data-testid="ration-btn" onClick={onRation}>Eat ration ({save.player.rations})</button>
           <button className="btn" data-testid="descend-btn" onClick={onDescend}>Descend</button>
           <button className="btn" data-testid="retreat-btn" onClick={onRetreat}>Retreat to town</button>
         </div>
+        <div className="stack" data-testid="mine-list">
+          {mine?.deposits.map((d) => {
+            const ore = ORE_BY_ID[d.ore];
+            return (
+              <button
+                key={d.id}
+                className="btn"
+                data-testid={`mine-${d.id}`}
+                disabled={d.exhausted}
+                onClick={() => onMine(d.id)}
+              >
+                {d.exhausted ? `${ore.name} spent` : `Mine ${d.rich ? "rich " : ""}${ore.name} (${Math.max(0, d.hp)}/${d.hpMax})`}
+              </button>
+            );
+          })}
+        </div>
         <p>Mining {save.miningLevel} · {save.miningExp}/{miningExpNeeded(save.miningLevel)} EXP</p>
       </aside>
+      <div className="cave-touch" data-testid="cave-touch">
+        <button className="btn primary" data-testid="touch-mine" disabled={!openVein} onClick={() => openVein && onMine(openVein.id)}>Mine</button>
+        <button className="btn" data-testid="touch-engage" disabled={!living.length} onClick={onEngage}>Fight</button>
+        <button className="btn" data-testid="touch-town" onClick={onRetreat}>Town</button>
+      </div>
     </div>
   );
 }
