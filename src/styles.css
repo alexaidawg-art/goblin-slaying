@@ -27,7 +27,7 @@ html, body, #root {
 body { overflow: hidden; background: #09070d; overscroll-behavior: none; }
 button, input { font: inherit; color: inherit; }
 button { cursor: pointer; touch-action: manipulation; }
-img.sprite, .bg, .portrait {
+img.sprite, .bg, .portrait, .dummy-sprite {
   image-rendering: pixelated;
   image-rendering: crisp-edges;
 }
@@ -173,6 +173,7 @@ img.sprite, .bg, .portrait {
   font-size: clamp(8px, 1.3vh, 11px);
   text-shadow: 1px 1px 0 #000;
   background: rgba(18, 10, 8, 0.72);
+  white-space: nowrap;
 }
 .dock {
   position: absolute;
@@ -355,6 +356,51 @@ img.sprite, .bg, .portrait {
 .floater.crit { color: #ffe14a; font-size: 13px; }
 .floater.heal { color: #9dffb8; }
 .floater.miss { color: #d0d0d0; }
+.floater.xp { color: #9dffb8; font-size: 12px; top: 4px; }
+
+.training-yard { background: #1a2414 center / cover no-repeat; }
+.dummy-btn {
+  position: absolute;
+  left: 50%;
+  bottom: 8%;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  min-width: 120px;
+  min-height: 160px;
+  padding: 8px 12px 10px;
+  background: rgba(12, 8, 16, 0.55);
+  border: 3px solid var(--line);
+  box-shadow: var(--shadow);
+  z-index: 2;
+}
+.dummy-btn:active { transform: translateX(-50%) translateY(2px); box-shadow: none; }
+.dummy-sprite {
+  height: min(42dvh, 240px);
+  width: auto;
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+  pointer-events: none;
+}
+.dummy-hint {
+  font-family: "Press Start 2P", monospace;
+  font-size: clamp(8px, 1.2vh, 11px);
+  color: var(--gold);
+  text-shadow: 1px 1px 0 #000;
+}
+.dummy-btn.hit .dummy-sprite { animation: dummy-wobble 280ms ease-out; filter: brightness(1.85); }
+.xp-block { margin: 8px 0 10px; }
+.xp-label { color: var(--muted); margin-bottom: 6px; }
+.bar.xp { background: #142848; min-width: 0; width: 100%; }
+.bar.xp > span { background: #4ad0ff; }
+@keyframes dummy-wobble {
+  20% { transform: rotate(-10deg) translateX(-6px); }
+  40% { transform: rotate(9deg) translateX(5px); }
+  60% { transform: rotate(-6deg) translateX(-3px); }
+  80% { transform: rotate(4deg) translateX(2px); }
+}
 .modal {
   position: absolute;
   inset: 0;
@@ -437,7 +483,10 @@ img.sprite, .bg, .portrait {
   .hud-mid { width: 100%; }
   .hotspot { min-width: 72px; }
   .title-inner { overflow: auto; }
-  .dock button { font-size: 8px; padding: 4px; }
+  .dock { flex-wrap: wrap; }
+  .dock button { font-size: 8px; padding: 4px; flex: 1 1 28%; min-width: 64px; }
+  .dummy-sprite { height: min(18dvh, 120px); }
+  .dummy-btn { min-height: 0; bottom: 4%; padding: 6px 8px; }
 }
 @media (pointer: coarse), (max-width: 960px), (max-height: 500px) {
   .cave-touch {
@@ -460,4 +509,7 @@ img.sprite, .bg, .portrait {
   .fighter .sprite, .foe .sprite { max-height: min(28dvh, 140px); }
   .hud { padding-top: 4px; padding-bottom: 4px; }
   .logbox { max-height: 72px; }
+  .dummy-sprite { height: min(36dvh, 140px); }
+  .dummy-btn { min-height: 110px; padding: 4px 8px; }
+  .training .panel { padding: 8px; }
 }
