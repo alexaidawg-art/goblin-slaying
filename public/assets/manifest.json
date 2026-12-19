@@ -1,0 +1,601 @@
+{
+  "backgrounds": {
+    "title": "assets/bg/title-cave.jpg",
+    "town": "assets/bg/town.png",
+    "tavern": "assets/bg/tavern.png",
+    "blacksmith": "assets/bg/blacksmith.jpg"
+  },
+  "heroes": {
+    "warrior": {
+      "portrait": "assets/heroes/warrior/portrait.png",
+      "idle": [
+        "assets/heroes/warrior/idle_0.png",
+        "assets/heroes/warrior/idle_1.png",
+        "assets/heroes/warrior/idle_2.png",
+        "assets/heroes/warrior/idle_3.png",
+        "assets/heroes/warrior/idle_4.png",
+        "assets/heroes/warrior/idle_5.png"
+      ],
+      "walk": [
+        "assets/heroes/warrior/walk_0.png",
+        "assets/heroes/warrior/walk_1.png",
+        "assets/heroes/warrior/walk_2.png",
+        "assets/heroes/warrior/walk_3.png",
+        "assets/heroes/warrior/walk_4.png",
+        "assets/heroes/warrior/walk_5.png"
+      ],
+      "run": [
+        "assets/heroes/warrior/run_0.png",
+        "assets/heroes/warrior/run_1.png",
+        "assets/heroes/warrior/run_2.png",
+        "assets/heroes/warrior/run_3.png",
+        "assets/heroes/warrior/run_4.png",
+        "assets/heroes/warrior/run_5.png"
+      ],
+      "attack": [
+        "assets/heroes/warrior/attack_0.png",
+        "assets/heroes/warrior/attack_1.png",
+        "assets/heroes/warrior/attack_2.png",
+        "assets/heroes/warrior/attack_3.png",
+        "assets/heroes/warrior/attack_4.png",
+        "assets/heroes/warrior/attack_5.png"
+      ],
+      "hurt": [
+        "assets/heroes/warrior/hurt_0.png",
+        "assets/heroes/warrior/hurt_1.png",
+        "assets/heroes/warrior/hurt_2.png",
+        "assets/heroes/warrior/hurt_3.png",
+        "assets/heroes/warrior/hurt_4.png",
+        "assets/heroes/warrior/hurt_5.png"
+      ],
+      "dead": [
+        "assets/heroes/warrior/dead_0.png",
+        "assets/heroes/warrior/dead_1.png",
+        "assets/heroes/warrior/dead_2.png",
+        "assets/heroes/warrior/dead_3.png"
+      ]
+    },
+    "rogue": {
+      "portrait": "assets/heroes/rogue/portrait.png",
+      "idle": [
+        "assets/heroes/rogue/idle_0.png",
+        "assets/heroes/rogue/idle_1.png",
+        "assets/heroes/rogue/idle_2.png",
+        "assets/heroes/rogue/idle_3.png",
+        "assets/heroes/rogue/idle_4.png",
+        "assets/heroes/rogue/idle_5.png"
+      ],
+      "walk": [
+        "assets/heroes/rogue/walk_0.png",
+        "assets/heroes/rogue/walk_1.png",
+        "assets/heroes/rogue/walk_2.png",
+        "assets/heroes/rogue/walk_3.png",
+        "assets/heroes/rogue/walk_4.png",
+        "assets/heroes/rogue/walk_5.png"
+      ],
+      "run": [
+        "assets/heroes/rogue/run_0.png",
+        "assets/heroes/rogue/run_1.png",
+        "assets/heroes/rogue/run_2.png",
+        "assets/heroes/rogue/run_3.png",
+        "assets/heroes/rogue/run_4.png",
+        "assets/heroes/rogue/run_5.png"
+      ],
+      "attack": [
+        "assets/heroes/rogue/attack_0.png",
+        "assets/heroes/rogue/attack_1.png",
+        "assets/heroes/rogue/attack_2.png",
+        "assets/heroes/rogue/attack_3.png",
+        "assets/heroes/rogue/attack_4.png",
+        "assets/heroes/rogue/attack_5.png"
+      ],
+      "hurt": [
+        "assets/heroes/rogue/hurt_0.png",
+        "assets/heroes/rogue/hurt_1.png",
+        "assets/heroes/rogue/hurt_2.png",
+        "assets/heroes/rogue/hurt_3.png",
+        "assets/heroes/rogue/hurt_4.png"
+      ],
+      "dead": [
+        "assets/heroes/rogue/dead_0.png",
+        "assets/heroes/rogue/dead_1.png",
+        "assets/heroes/rogue/dead_2.png",
+        "assets/heroes/rogue/dead_3.png"
+      ]
+    },
+    "mage": {
+      "portrait": "assets/heroes/mage/portrait.png",
+      "idle": [
+        "assets/heroes/mage/idle_0.png",
+        "assets/heroes/mage/idle_1.png",
+        "assets/heroes/mage/idle_2.png",
+        "assets/heroes/mage/idle_3.png",
+        "assets/heroes/mage/idle_4.png",
+        "assets/heroes/mage/idle_5.png"
+      ],
+      "walk": [
+        "assets/heroes/mage/walk_0.png",
+        "assets/heroes/mage/walk_1.png",
+        "assets/heroes/mage/walk_2.png",
+        "assets/heroes/mage/walk_3.png",
+        "assets/heroes/mage/walk_4.png",
+        "assets/heroes/mage/walk_5.png"
+      ],
+      "run": [
+        "assets/heroes/mage/run_0.png",
+        "assets/heroes/mage/run_1.png",
+        "assets/heroes/mage/run_2.png",
+        "assets/heroes/mage/run_3.png",
+        "assets/heroes/mage/run_4.png",
+        "assets/heroes/mage/run_5.png"
+      ],
+      "cast": [
+        "assets/heroes/mage/cast_0.png",
+        "assets/heroes/mage/cast_1.png",
+        "assets/heroes/mage/cast_2.png",
+        "assets/heroes/mage/cast_3.png",
+        "assets/heroes/mage/cast_4.png",
+        "assets/heroes/mage/cast_5.png"
+      ],
+      "hurt": [
+        "assets/heroes/mage/hurt_0.png",
+        "assets/heroes/mage/hurt_1.png",
+        "assets/heroes/mage/hurt_2.png",
+        "assets/heroes/mage/hurt_3.png",
+        "assets/heroes/mage/hurt_4.png",
+        "assets/heroes/mage/hurt_5.png"
+      ],
+      "dead": [
+        "assets/heroes/mage/dead_0.png",
+        "assets/heroes/mage/dead_1.png",
+        "assets/heroes/mage/dead_2.png",
+        "assets/heroes/mage/dead_3.png"
+      ]
+    },
+    "cleric": {
+      "portrait": "assets/heroes/cleric/portrait.png",
+      "idle": [
+        "assets/heroes/cleric/idle_0.png",
+        "assets/heroes/cleric/idle_1.png",
+        "assets/heroes/cleric/idle_2.png",
+        "assets/heroes/cleric/idle_3.png",
+        "assets/heroes/cleric/idle_4.png",
+        "assets/heroes/cleric/idle_5.png"
+      ],
+      "walk": [
+        "assets/heroes/cleric/walk_0.png",
+        "assets/heroes/cleric/walk_1.png",
+        "assets/heroes/cleric/walk_2.png",
+        "assets/heroes/cleric/walk_3.png",
+        "assets/heroes/cleric/walk_4.png",
+        "assets/heroes/cleric/walk_5.png"
+      ],
+      "run": [
+        "assets/heroes/cleric/run_0.png",
+        "assets/heroes/cleric/run_1.png",
+        "assets/heroes/cleric/run_2.png",
+        "assets/heroes/cleric/run_3.png",
+        "assets/heroes/cleric/run_4.png",
+        "assets/heroes/cleric/run_5.png"
+      ],
+      "cast": [
+        "assets/heroes/cleric/cast_0.png",
+        "assets/heroes/cleric/cast_1.png",
+        "assets/heroes/cleric/cast_2.png",
+        "assets/heroes/cleric/cast_3.png",
+        "assets/heroes/cleric/cast_4.png"
+      ],
+      "heal": [
+        "assets/heroes/cleric/heal_0.png",
+        "assets/heroes/cleric/heal_1.png",
+        "assets/heroes/cleric/heal_2.png",
+        "assets/heroes/cleric/heal_3.png",
+        "assets/heroes/cleric/heal_4.png"
+      ],
+      "hurt": [
+        "assets/heroes/cleric/hurt_0.png",
+        "assets/heroes/cleric/hurt_1.png",
+        "assets/heroes/cleric/hurt_2.png",
+        "assets/heroes/cleric/hurt_3.png",
+        "assets/heroes/cleric/hurt_4.png"
+      ],
+      "dead": [
+        "assets/heroes/cleric/dead_0.png",
+        "assets/heroes/cleric/dead_1.png",
+        "assets/heroes/cleric/dead_2.png",
+        "assets/heroes/cleric/dead_3.png"
+      ]
+    }
+  },
+  "goblins": {
+    "rank1": {
+      "name": "lesser",
+      "idle": [
+        "assets/goblins/rank1/idle_0.png",
+        "assets/goblins/rank1/idle_1.png",
+        "assets/goblins/rank1/idle_2.png",
+        "assets/goblins/rank1/idle_3.png"
+      ],
+      "attack": [
+        "assets/goblins/rank1/attack_0.png",
+        "assets/goblins/rank1/attack_1.png",
+        "assets/goblins/rank1/attack_2.png",
+        "assets/goblins/rank1/attack_3.png",
+        "assets/goblins/rank1/attack_4.png",
+        "assets/goblins/rank1/attack_5.png"
+      ],
+      "hurt": [
+        "assets/goblins/rank1/hurt_0.png"
+      ],
+      "dead": [
+        "assets/goblins/rank1/dead_0.png",
+        "assets/goblins/rank1/dead_1.png"
+      ]
+    },
+    "rank2": {
+      "name": "trained",
+      "idle": [
+        "assets/goblins/rank2/idle_0.png",
+        "assets/goblins/rank2/idle_1.png",
+        "assets/goblins/rank2/idle_2.png",
+        "assets/goblins/rank2/idle_3.png"
+      ],
+      "attack": [
+        "assets/goblins/rank2/attack_0.png",
+        "assets/goblins/rank2/attack_1.png",
+        "assets/goblins/rank2/attack_2.png",
+        "assets/goblins/rank2/attack_3.png",
+        "assets/goblins/rank2/attack_4.png",
+        "assets/goblins/rank2/attack_5.png",
+        "assets/goblins/rank2/attack_6.png"
+      ],
+      "hurt": [
+        "assets/goblins/rank2/hurt_0.png"
+      ],
+      "dead": [
+        "assets/goblins/rank2/dead_0.png"
+      ]
+    },
+    "rank3": {
+      "name": "hobgoblin",
+      "idle": [
+        "assets/goblins/rank3/idle_0.png",
+        "assets/goblins/rank3/idle_1.png",
+        "assets/goblins/rank3/idle_2.png",
+        "assets/goblins/rank3/idle_3.png"
+      ],
+      "attack": [
+        "assets/goblins/rank3/attack_0.png",
+        "assets/goblins/rank3/attack_1.png",
+        "assets/goblins/rank3/attack_2.png",
+        "assets/goblins/rank3/attack_3.png",
+        "assets/goblins/rank3/attack_4.png",
+        "assets/goblins/rank3/attack_5.png",
+        "assets/goblins/rank3/attack_6.png"
+      ],
+      "hurt": [
+        "assets/goblins/rank3/hurt_0.png"
+      ],
+      "dead": [
+        "assets/goblins/rank3/dead_0.png"
+      ]
+    },
+    "rank4": {
+      "name": "veteran",
+      "idle": [
+        "assets/goblins/rank4/idle_0.png",
+        "assets/goblins/rank4/idle_1.png",
+        "assets/goblins/rank4/idle_2.png",
+        "assets/goblins/rank4/idle_3.png"
+      ],
+      "attack": [
+        "assets/goblins/rank4/attack_0.png",
+        "assets/goblins/rank4/attack_1.png",
+        "assets/goblins/rank4/attack_2.png",
+        "assets/goblins/rank4/attack_3.png",
+        "assets/goblins/rank4/attack_4.png",
+        "assets/goblins/rank4/attack_5.png",
+        "assets/goblins/rank4/attack_6.png"
+      ],
+      "hurt": [
+        "assets/goblins/rank4/hurt_0.png"
+      ],
+      "dead": [
+        "assets/goblins/rank4/dead_0.png"
+      ]
+    },
+    "rank5": {
+      "name": "elite",
+      "idle": [
+        "assets/goblins/rank5/idle_0.png",
+        "assets/goblins/rank5/idle_1.png",
+        "assets/goblins/rank5/idle_2.png",
+        "assets/goblins/rank5/idle_3.png"
+      ],
+      "attack": [
+        "assets/goblins/rank5/attack_0.png",
+        "assets/goblins/rank5/attack_1.png",
+        "assets/goblins/rank5/attack_2.png",
+        "assets/goblins/rank5/attack_3.png",
+        "assets/goblins/rank5/attack_4.png",
+        "assets/goblins/rank5/attack_5.png"
+      ],
+      "hurt": [
+        "assets/goblins/rank5/hurt_0.png"
+      ],
+      "dead": [
+        "assets/goblins/rank5/dead_0.png"
+      ]
+    },
+    "rank6": {
+      "name": "champion",
+      "idle": [
+        "assets/goblins/rank6/idle_0.png",
+        "assets/goblins/rank6/idle_1.png",
+        "assets/goblins/rank6/idle_2.png",
+        "assets/goblins/rank6/idle_3.png"
+      ],
+      "attack": [
+        "assets/goblins/rank6/attack_0.png",
+        "assets/goblins/rank6/attack_1.png",
+        "assets/goblins/rank6/attack_2.png",
+        "assets/goblins/rank6/attack_3.png",
+        "assets/goblins/rank6/attack_4.png"
+      ],
+      "hurt": [
+        "assets/goblins/rank6/hurt_0.png"
+      ],
+      "dead": [
+        "assets/goblins/rank6/dead_0.png",
+        "assets/goblins/rank6/dead_1.png"
+      ]
+    },
+    "rank7": {
+      "name": "lord",
+      "idle": [
+        "assets/goblins/rank7/idle_0.png",
+        "assets/goblins/rank7/idle_1.png",
+        "assets/goblins/rank7/idle_2.png",
+        "assets/goblins/rank7/idle_3.png"
+      ],
+      "attack": [
+        "assets/goblins/rank7/attack_0.png",
+        "assets/goblins/rank7/attack_1.png",
+        "assets/goblins/rank7/attack_2.png",
+        "assets/goblins/rank7/attack_3.png",
+        "assets/goblins/rank7/attack_4.png",
+        "assets/goblins/rank7/attack_5.png"
+      ],
+      "hurt": [
+        "assets/goblins/rank7/hurt_0.png"
+      ],
+      "dead": [
+        "assets/goblins/rank7/dead_0.png"
+      ]
+    },
+    "rank8": {
+      "name": "king",
+      "idle": [
+        "assets/goblins/rank8/idle_0.png",
+        "assets/goblins/rank8/idle_1.png",
+        "assets/goblins/rank8/idle_2.png",
+        "assets/goblins/rank8/idle_3.png"
+      ],
+      "attack": [
+        "assets/goblins/rank8/attack_0.png",
+        "assets/goblins/rank8/attack_1.png",
+        "assets/goblins/rank8/attack_2.png",
+        "assets/goblins/rank8/attack_3.png",
+        "assets/goblins/rank8/attack_4.png",
+        "assets/goblins/rank8/attack_5.png"
+      ],
+      "hurt": [
+        "assets/goblins/rank8/hurt_0.png"
+      ],
+      "dead": [
+        "assets/goblins/rank8/dead_0.png"
+      ]
+    },
+    "archer": {
+      "idle": [
+        "assets/goblins/archer/idle_0.png",
+        "assets/goblins/archer/idle_1.png"
+      ],
+      "attack": [
+        "assets/goblins/archer/attack_0.png",
+        "assets/goblins/archer/attack_1.png"
+      ],
+      "hurt": [
+        "assets/goblins/archer/idle_0.png"
+      ],
+      "dead": []
+    },
+    "shaman": {
+      "idle": [
+        "assets/goblins/shaman/idle_0.png",
+        "assets/goblins/shaman/idle_1.png"
+      ],
+      "attack": [
+        "assets/goblins/shaman/attack_0.png",
+        "assets/goblins/shaman/attack_1.png"
+      ],
+      "hurt": [
+        "assets/goblins/shaman/idle_0.png"
+      ],
+      "dead": []
+    },
+    "rogue": {
+      "idle": [
+        "assets/goblins/rogue/idle_0.png",
+        "assets/goblins/rogue/idle_1.png"
+      ],
+      "attack": [
+        "assets/goblins/rogue/attack_0.png",
+        "assets/goblins/rogue/attack_1.png"
+      ],
+      "hurt": [
+        "assets/goblins/rogue/idle_0.png"
+      ],
+      "dead": []
+    },
+    "berserker": {
+      "idle": [
+        "assets/goblins/berserker/idle_0.png",
+        "assets/goblins/berserker/idle_1.png"
+      ],
+      "attack": [
+        "assets/goblins/berserker/attack_0.png",
+        "assets/goblins/berserker/attack_1.png"
+      ],
+      "hurt": [
+        "assets/goblins/berserker/idle_0.png"
+      ],
+      "dead": []
+    },
+    "spearman": {
+      "idle": [
+        "assets/goblins/spearman/idle_0.png",
+        "assets/goblins/spearman/idle_1.png"
+      ],
+      "attack": [
+        "assets/goblins/spearman/attack_0.png",
+        "assets/goblins/spearman/attack_1.png"
+      ],
+      "hurt": [
+        "assets/goblins/spearman/idle_0.png"
+      ],
+      "dead": []
+    },
+    "mage": {
+      "idle": [
+        "assets/goblins/mage/idle_0.png",
+        "assets/goblins/mage/idle_1.png"
+      ],
+      "attack": [
+        "assets/goblins/mage/attack_0.png",
+        "assets/goblins/mage/attack_1.png"
+      ],
+      "hurt": [
+        "assets/goblins/mage/idle_0.png"
+      ],
+      "dead": []
+    },
+    "boss_armored": {
+      "idle": [
+        "assets/goblins/boss/armored_attack.png"
+      ],
+      "attack": [
+        "assets/goblins/boss/armored_attack.png"
+      ],
+      "hurt": [
+        "assets/goblins/boss/armored_attack.png"
+      ],
+      "dead": []
+    },
+    "boss_brute": {
+      "idle": [
+        "assets/goblins/boss/brute_attack.png"
+      ],
+      "attack": [
+        "assets/goblins/boss/brute_attack.png"
+      ],
+      "hurt": [
+        "assets/goblins/boss/brute_attack.png"
+      ],
+      "dead": []
+    },
+    "boss_warlord": {
+      "idle": [
+        "assets/goblins/boss/warlord_idle.png"
+      ],
+      "attack": [
+        "assets/goblins/boss/warlord_idle.png"
+      ],
+      "hurt": [
+        "assets/goblins/boss/warlord_idle.png"
+      ],
+      "dead": []
+    },
+    "boss_king": {
+      "idle": [
+        "assets/goblins/boss/king_idle.png"
+      ],
+      "attack": [
+        "assets/goblins/boss/king_idle.png"
+      ],
+      "hurt": [
+        "assets/goblins/boss/king_idle.png"
+      ],
+      "dead": []
+    }
+  },
+  "ores": {
+    "copper": "assets/ores/copper.png",
+    "copper_vein": "assets/ores/copper_vein.png",
+    "iron": "assets/ores/iron.png",
+    "iron_vein": "assets/ores/iron_vein.png",
+    "silver": "assets/ores/silver.png",
+    "silver_vein": "assets/ores/silver_vein.png",
+    "gold": "assets/ores/gold.png",
+    "gold_vein": "assets/ores/gold_vein.png",
+    "mithril": "assets/ores/mithril.png",
+    "mithril_vein": "assets/ores/mithril_vein.png",
+    "shadow_crystal": "assets/ores/shadow_crystal.png",
+    "shadow_crystal_vein": "assets/ores/shadow_crystal_vein.png",
+    "dragonstone": "assets/ores/dragonstone.png",
+    "dragonstone_vein": "assets/ores/dragonstone_vein.png",
+    "celestial": "assets/ores/celestial.png",
+    "celestial_vein": "assets/ores/celestial_vein.png"
+  },
+  "props": {
+    "cave": "assets/props/cave.png",
+    "large_cave": "assets/props/large_cave.png",
+    "ruined_cave": "assets/props/ruined_cave.png",
+    "mossy_cave": "assets/props/mossy_cave.png",
+    "crystal_cave": "assets/props/crystal_cave.png",
+    "lava_cave": "assets/props/lava_cave.png"
+  },
+  "npcs": {
+    "innkeeper_m": [
+      "assets/npcs/innkeeper_m_0.png",
+      "assets/npcs/innkeeper_m_1.png",
+      "assets/npcs/innkeeper_m_2.png",
+      "assets/npcs/innkeeper_m_3.png"
+    ],
+    "innkeeper_f": [
+      "assets/npcs/innkeeper_f_0.png",
+      "assets/npcs/innkeeper_f_1.png",
+      "assets/npcs/innkeeper_f_2.png",
+      "assets/npcs/innkeeper_f_3.png"
+    ],
+    "patron_m": [
+      "assets/npcs/patron_m_0.png",
+      "assets/npcs/patron_m_1.png",
+      "assets/npcs/patron_m_2.png",
+      "assets/npcs/patron_m_3.png"
+    ],
+    "patron_f": [
+      "assets/npcs/patron_f_0.png",
+      "assets/npcs/patron_f_1.png",
+      "assets/npcs/patron_f_2.png",
+      "assets/npcs/patron_f_3.png"
+    ],
+    "bard": [
+      "assets/npcs/bard_0.png",
+      "assets/npcs/bard_1.png",
+      "assets/npcs/bard_2.png"
+    ],
+    "guard": [
+      "assets/npcs/guard_0.png",
+      "assets/npcs/guard_1.png",
+      "assets/npcs/guard_2.png",
+      "assets/npcs/guard_3.png"
+    ]
+  },
+  "buildings": {
+    "guild": "assets/buildings/guild.png",
+    "tavern": "assets/buildings/tavern.png",
+    "blacksmith": "assets/buildings/blacksmith.png",
+    "mine": "assets/buildings/mine.png"
+  }
+}

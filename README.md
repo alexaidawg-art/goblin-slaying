@@ -1,25 +1,19 @@
 # Goblin Slaying
 
-A game about slaying goblins that become stronger whenever they die.
+Offline pixel RPG. Four classes, eight goblin ranks, cave mining, and a death that promotes the goblin who landed it.
 
-## About
+```bash
+npm install
+python3 scripts/extract_sprites.py
+npm test
+npm run dev
+```
 
-Goblin Slaying is built around a simple escalating challenge: every defeated goblin causes the next to grow stronger. Survive as long as possible, adapt your strategy, and keep pace with increasingly dangerous enemies.
+The Android project is Capacitor (`com.goblinslaying.rpg`, minSdk 24, compileSdk 36, targetSdk 36) and locks to landscape. Vite `base` is `./`, so the same build loads under GitHub Pages at `/goblin-slaying/` and inside the Android app. After `npm run build`, sync and build with the Android SDK. Release signing reads `GOBLIN_KEYSTORE`, `GOBLIN_STORE_PASS`, `GOBLIN_KEY_ALIAS`, and `GOBLIN_KEY_PASS` from the environment. Do not commit the keystore.
 
-## Features
+```bash
+npx cap sync android
+cd android && ./gradlew assembleRelease bundleRelease
+```
 
-- Goblin enemies that grow stronger after being defeated
-- Escalating combat difficulty
-- Strategic progression and replayability
-
-## Getting Started
-
-This repository is still in its initial setup. Instructions for installing dependencies and running the game will be added as development begins.
-
-## Contributing
-
-Contributions and suggestions are welcome. Feel free to open an issue or submit a pull request once the project setup is established.
-
-## License
-
-License information will be added when a license is selected.
+A privacy policy for the store listing is in `docs/privacy-policy.html`. The game keeps its save on the device and does not send it anywhere.

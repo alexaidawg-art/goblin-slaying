@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Goblin Slaying</string>
+    <string name="title_activity_main">Goblin Slaying</string>
+    <string name="package_name">com.goblinslaying.rpg</string>
+    <string name="custom_url_scheme">com.goblinslaying.rpg</string>
+</resources>
