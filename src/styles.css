@@ -19,32 +19,48 @@
 }
 
 * { box-sizing: border-box; }
-html, body, #root { height: 100%; margin: 0; }
-body { overflow: hidden; background: #09070d; }
+html, body, #root {
+  height: 100%;
+  height: 100dvh;
+  margin: 0;
+}
+body { overflow: hidden; background: #09070d; overscroll-behavior: none; }
 button, input { font: inherit; color: inherit; }
-button { cursor: pointer; }
+button { cursor: pointer; touch-action: manipulation; }
 img.sprite, .bg, .portrait {
   image-rendering: pixelated;
   image-rendering: crisp-edges;
 }
-.sprite { width: auto; display: block; }
+.sprite { width: auto; max-width: 100%; display: block; object-fit: contain; }
 .sprite.topple { transform: rotate(78deg); transform-origin: 50% 80%; filter: grayscale(0.35); }
 
 .app {
+  height: 100%;
   height: 100dvh;
+  max-height: 100dvh;
   display: flex;
   flex-direction: column;
+  overflow: hidden;
   background: #09070d;
 }
-.stage { flex: 1; min-height: 0; position: relative; }
+.stage {
+  flex: 1 1 auto;
+  min-height: 0;
+  position: relative;
+  overflow: hidden;
+}
 
 .hud {
   display: grid;
   grid-template-columns: auto 1fr auto;
   gap: 8px 14px;
   align-items: center;
-  padding: 6px 10px env(safe-area-inset-right) 10px;
-  padding-left: calc(10px + env(safe-area-inset-left));
+  flex: 0 0 auto;
+  padding:
+    calc(6px + env(safe-area-inset-top, 0px))
+    calc(10px + env(safe-area-inset-right, 0px))
+    6px
+    calc(10px + env(safe-area-inset-left, 0px));
   background: linear-gradient(#241530, #120c18);
   border-bottom: 4px solid var(--line);
   z-index: 5;
@@ -94,6 +110,7 @@ img.sprite, .bg, .portrait {
 
 .title {
   height: 100%;
+  height: 100dvh;
   display: flex;
   flex-direction: column;
   background: #09070d center/cover no-repeat;
@@ -140,8 +157,14 @@ img.sprite, .bg, .portrait {
 .portrait { height: 96px; width: auto; }
 .title-actions { display: flex; gap: 8px; justify-content: center; margin-top: 10px; }
 
-.bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-.town, .place, .cave, .combat, .caves { height: 100%; position: relative; overflow: hidden; }
+.bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; pointer-events: none; }
+.town, .place, .cave, .combat, .caves {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
 .hotspot {
   position: absolute;
   min-height: 44px;
@@ -157,6 +180,7 @@ img.sprite, .bg, .portrait {
   display: flex;
   gap: 8px;
   padding: 8px;
+  padding-bottom: calc(8px + env(safe-area-inset-bottom, 0px));
   background: linear-gradient(transparent, rgba(8, 6, 12, 0.92) 30%);
   z-index: 2;
 }
@@ -166,6 +190,7 @@ img.sprite, .bg, .portrait {
   display: grid;
   grid-template-columns: minmax(0, 1.4fr) minmax(300px, 440px);
   grid-template-rows: minmax(0, 1fr);
+  min-height: 0;
 }
 .place .art {
   position: relative;
@@ -210,10 +235,30 @@ img.sprite, .bg, .portrait {
 .depth-row { display: grid; grid-template-columns: 92px 1fr auto; gap: 8px; align-items: center; width: 100%; text-align: left; }
 .depth-row strong { color: var(--gold); }
 
-.cave-panel {
+.cave {
+  display: flex;
+  flex-direction: row;
+}
+.cave-touch {
+  display: none;
   position: absolute;
-  top: 8px; right: 8px; bottom: 8px;
+  left: 0;
+  right: 0;
+  bottom: 0;
+}
+.cave-actions { position: sticky; top: 0; z-index: 1; background: var(--panel); padding-bottom: 4px; }
+.cave-map {
+  position: relative;
+  flex: 1 1 auto;
+  min-width: 0;
+  min-height: 0;
+  height: 100%;
+}
+.cave-panel {
+  position: relative;
+  flex: 0 0 min(380px, 42%);
   width: min(380px, 42%);
+  margin: 8px;
   background: var(--panel);
   border: 4px solid var(--line);
   padding: 10px;
@@ -266,6 +311,12 @@ img.sprite, .bg, .portrait {
   background: #120c16;
   border: 3px solid #6e5228;
   padding: 8px;
+  min-height: 0;
+}
+.fighter .sprite, .foe .sprite {
+  max-height: min(42dvh, 300px);
+  width: auto;
+  max-width: 100%;
 }
 .fighter.hit, .foe.hit { animation: shake 0.25s linear; }
 .foes { display: flex; gap: 8px; align-items: stretch; min-width: 0; }
@@ -282,7 +333,15 @@ img.sprite, .bg, .portrait {
   padding: 6px 10px;
 }
 .logbox p { margin: 0 0 6px; }
-.actions { display: flex; flex-wrap: wrap; gap: 6px; padding: 8px; background: #0d0912; border-top: 3px solid var(--line); }
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 8px;
+  padding-bottom: calc(8px + env(safe-area-inset-bottom, 0px));
+  background: #0d0912;
+  border-top: 3px solid var(--line);
+}
 .floater {
   position: absolute;
   top: 8px;
@@ -349,19 +408,56 @@ img.sprite, .bg, .portrait {
 }
 
 @media (orientation: portrait) {
-  body { overflow: auto; }
-  .app { height: auto; min-height: 100dvh; }
-  .stage { min-height: 70dvh; }
   .class-row { grid-template-columns: 1fr 1fr; }
-  .place { grid-template-columns: 1fr; }
-  .place .art { min-height: 240px; }
-  .arena { grid-template-columns: 1fr; }
-  .cave-panel { position: relative; width: auto; inset: auto; margin: 8px; }
+  .class-card { grid-template-columns: 56px 1fr; min-height: 0; }
+  .portrait { height: 72px; }
+  .place {
+    grid-template-columns: 1fr;
+    grid-template-rows: minmax(140px, 34%) minmax(0, 1fr);
+  }
+  .place .art { min-height: 140px; }
+  .arena {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto minmax(0, 1fr);
+  }
+  .fighter .sprite { max-height: min(22dvh, 180px); }
+  .foe .sprite { max-height: min(16dvh, 140px); }
+  .foes { overflow: auto; }
+  .cave { flex-direction: column; }
+  .cave-map { flex: 1 1 48%; width: 100%; height: auto; }
+  .cave-panel {
+    flex: 1 1 36%;
+    width: auto;
+    max-height: 36%;
+    margin: 8px 8px 0;
+  }
+  .vein { width: 72px; min-height: 64px; font-size: 16px; }
+  .vein img { height: 28px; }
   .hud { grid-template-columns: 1fr; }
+  .hud-mid { width: 100%; }
+  .hotspot { min-width: 72px; }
+  .title-inner { overflow: auto; }
+  .dock button { font-size: 8px; padding: 4px; }
 }
-@media (max-height: 420px) {
+@media (pointer: coarse), (max-width: 960px), (max-height: 500px) {
+  .cave-touch {
+    display: flex;
+    gap: 8px;
+    padding: 8px;
+    padding-bottom: calc(8px + env(safe-area-inset-bottom, 0px));
+    background: linear-gradient(transparent, rgba(8, 6, 12, 0.94) 28%);
+    z-index: 3;
+  }
+  .cave-touch .btn { flex: 1; min-height: 48px; }
+  .cave-map { padding-bottom: 64px; }
+  .cave-panel { margin-bottom: 64px; }
+}
+@media (max-height: 480px) {
   .class-card { min-height: 0; grid-template-columns: 48px 1fr; }
   .portrait { height: 64px; }
   .title-brand { margin-top: 4px; }
   .title-brand h1 { font-size: 16px; }
+  .fighter .sprite, .foe .sprite { max-height: min(28dvh, 140px); }
+  .hud { padding-top: 4px; padding-bottom: 4px; }
+  .logbox { max-height: 72px; }
 }

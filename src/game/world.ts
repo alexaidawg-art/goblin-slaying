@@ -15,15 +15,14 @@ import { effectiveStats, grantExp, healTo } from "./player";
 import type { BossId, Deposit, GoblinClass, GoblinRecord, HeroId, Mine, OreId, SaveState, Screen } from "./types";
 
 const SLOTS: [number, number][] = [
-  [10, 78],
-  [22, 86],
-  [34, 76],
-  [46, 88],
-  [16, 68],
-  [40, 68],
-  [28, 92],
-  [8, 90],
-  [50, 78],
+  [18, 22],
+  [50, 20],
+  [82, 24],
+  [20, 46],
+  [52, 44],
+  [82, 48],
+  [32, 70],
+  [64, 70],
 ];
 
 function note(save: SaveState, text: string): void {
