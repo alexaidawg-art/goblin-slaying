@@ -553,7 +553,8 @@
     "ruined_cave": "assets/props/ruined_cave.png",
     "mossy_cave": "assets/props/mossy_cave.png",
     "crystal_cave": "assets/props/crystal_cave.png",
-    "lava_cave": "assets/props/lava_cave.png"
+    "lava_cave": "assets/props/lava_cave.png",
+    "training_dummy": "assets/props/training-dummy.png"
   },
   "npcs": {
     "innkeeper_m": [

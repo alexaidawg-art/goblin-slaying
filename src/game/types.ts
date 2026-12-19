@@ -23,7 +23,7 @@ export type TraitId =
   | "pack_leader"
   | "executioner"
   | "hardened";
-export type Screen = "town" | "guild" | "tavern" | "smith" | "caves" | "cave" | "combat";
+export type Screen = "town" | "guild" | "tavern" | "smith" | "training" | "caves" | "cave" | "combat";
 export type BossId = "armored" | "brute" | "warlord" | "king";
 export type Pose = "idle" | "attack" | "hurt" | "dead" | "cast" | "heal";
 

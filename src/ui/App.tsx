@@ -3,6 +3,7 @@ import { playSfx, setMuted, unlockAudio } from "../audio";
 import { scriptedKillingBlow, enemyStep, leaveCombat, playerCommand, respawnInTown, startCombat } from "../game/combat";
 import type { HeroId, OreId, SaveState } from "../game/types";
 import { strikeDeposit, craftGear, repairPickaxe, sellOre, upgradePickaxe } from "../game/mining";
+import { completeTrainingSession } from "../game/training";
 import { loadSave, persistSave } from "../save";
 import {
   buyPotion,
@@ -30,6 +31,7 @@ import {
   TavernScreen,
   TitleScreen,
   TownScreen,
+  TrainingScreen,
 } from "./screens";
 
 export function App() {
@@ -158,6 +160,24 @@ export function App() {
             onUpgrade={() => update((s) => { s.log.unshift(upgradePickaxe(s)); playSfx("break"); })}
             onRepair={() => update((s) => { s.log.unshift(repairPickaxe(s)); playSfx("ui"); })}
             onSell={(id) => update((s) => { s.log.unshift(sellOre(s, id as OreId, 999)); playSfx("ui"); })}
+          />
+        )}
+        {session.screen === "training" && (
+          <TrainingScreen
+            save={session}
+            onBack={() => update((s) => go(s, "town"))}
+            onStrikeComplete={() => {
+              const prev = sessionRef.current;
+              if (!prev) return { xp: 0, notes: [] };
+              const next = structuredClone(prev);
+              const result = completeTrainingSession(next, Math.random);
+              stored.current = next;
+              setMuted(next.muted);
+              void persistSave(next);
+              setSession(next);
+              playSfx(result.notes.length ? "level" : "ui");
+              return result;
+            }}
           />
         )}
         {session.screen === "caves" && (

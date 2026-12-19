@@ -4,9 +4,12 @@ import { goblinLabel, rankName, spriteKeyFor } from "../game/goblins";
 import { costLabel, repairCost } from "../game/mining";
 import { effectiveStats } from "../game/player";
 import type { CombatState, Deposit, HeroId, Pose, SaveState } from "../game/types";
+import { TRAINING_STRIKES } from "../game/training";
 import { bountyReady, caveBrief, nemeses, rumors, startingThreat } from "../game/world";
 import { backgrounds, buildingArt, goblinFrames, hasGoblinPose, heroFrames, heroPortrait, npcArt, oreArt, propArt, asset } from "../game/assets";
+import { playSfx } from "../audio";
 import { Sprite } from "./Sprite";
+import { useEffect, useState } from "react";
 
 function r(n: number): number {
   return Math.round(n);
@@ -121,10 +124,12 @@ export function TownScreen({ save, go }: { save: SaveState; go: (s: SaveState["s
       <button className="hotspot" style={{ left: "58%", top: "38%", width: "12%" }} data-testid="hotspot-smith" onClick={() => go("smith")}>Blacksmith</button>
       <button className="hotspot" style={{ left: "78%", top: "18%", width: "12%" }} data-testid="hotspot-caves" onClick={() => go("caves")}>Mines</button>
       <button className="hotspot" style={{ left: "20%", top: "26%", width: "11%" }} onClick={() => go("caves")}>West Adit</button>
+      <button className="hotspot" style={{ left: "42%", top: "58%", minWidth: 120 }} data-testid="hotspot-training" onClick={() => go("training")}>Training</button>
       <div className="dock" data-testid="town-dock">
         <button data-testid="dock-guild" onClick={() => go("guild")}>Guild Hall</button>
         <button data-testid="dock-tavern" onClick={() => go("tavern")}>Tavern</button>
         <button data-testid="dock-smith" onClick={() => go("smith")}>Blacksmith</button>
+        <button data-testid="dock-training" onClick={() => go("training")}>Training</button>
         <button data-testid="dock-caves" onClick={() => go("caves")}>Caves</button>
       </div>
       {save.log[0] && <p className="logline" data-testid="log-line" style={{ position: "absolute", left: 12, top: 12, zIndex: 2, maxWidth: "46%" }}>{save.log[0]}</p>}
@@ -283,6 +288,83 @@ export function SmithScreen({
           ))}
         </div>
         <button className="btn" onClick={onBack}>Back to town</button>
+      </aside>
+    </div>
+  );
+}
+
+export function TrainingScreen({
+  save,
+  onStrikeComplete,
+  onBack,
+}: {
+  save: SaveState;
+  onStrikeComplete: () => { xp: number; notes: string[] };
+  onBack: () => void;
+}) {
+  const [strikes, setStrikes] = useState(0);
+  const [hit, setHit] = useState(0);
+  const [float, setFloat] = useState<{ text: string; n: number } | null>(null);
+  const next = expToNext(save.player.level);
+  const xpPct = save.player.level >= 50 ? 100 : Math.max(0, Math.min(100, (save.player.exp / next) * 100));
+  const dummySrc = asset(propArt.training_dummy ?? "assets/props/training-dummy.png");
+
+  useEffect(() => {
+    if (!float) return;
+    const t = window.setTimeout(() => setFloat(null), 900);
+    return () => window.clearTimeout(t);
+  }, [float]);
+
+  function strikeDummy() {
+    const n = strikes + 1;
+    setHit((v) => v + 1);
+    playSfx("hit");
+    if (n < TRAINING_STRIKES) {
+      setStrikes(n);
+      return;
+    }
+    const result = onStrikeComplete();
+    setStrikes(0);
+    setFloat({ text: `+${result.xp} XP`, n: Date.now() });
+  }
+
+  return (
+    <div className="place training" data-testid="training-screen">
+      <div className="art training-yard" style={{ backgroundImage: `url(${asset(backgrounds.town)})` }}>
+        <img className="bg" src={asset(backgrounds.town)} alt="" style={{ objectPosition: "42% 72%" }} />
+        <button
+          type="button"
+          className={hit ? "dummy-btn hit" : "dummy-btn"}
+          data-testid="training-dummy"
+          onClick={strikeDummy}
+          aria-label="Strike the training dummy"
+        >
+          {float && <span className="floater xp" data-testid="training-xp-float" key={float.n}>{float.text}</span>}
+          <img key={hit} className="dummy-sprite" src={dummySrc} alt="" />
+          <span className="dummy-hint">Tap the dummy</span>
+        </button>
+      </div>
+      <aside className="panel">
+        <h2>Training Area</h2>
+        <p>A straw dummy, a wooden post, and no goblins. Free practice. No gold, no wounds.</p>
+        <p className="logline" data-testid="log-line">{save.log[0]}</p>
+        <div className="xp-block">
+          <div className="xp-label" data-testid="training-xp">
+            Level {save.player.level}
+            {save.player.level >= 50 ? " · MAX" : ` · ${r(save.player.exp)}/${r(next)} EXP`}
+          </div>
+          <div className="bar xp" data-testid="training-xp-bar" aria-label="experience">
+            <span style={{ width: `${xpPct}%` }} />
+            <em>{save.player.level >= 50 ? "MAX" : `${r(save.player.exp)}/${r(next)} XP`}</em>
+          </div>
+        </div>
+        <p data-testid="training-progress">Strikes {strikes}/{TRAINING_STRIKES} · 1–2 XP per session</p>
+        <div className="stack">
+          <button className="btn primary" data-testid="training-strike" onClick={strikeDummy}>
+            Strike dummy ({strikes}/{TRAINING_STRIKES})
+          </button>
+          <button className="btn" data-testid="training-back" onClick={onBack}>Back to Town</button>
+        </div>
       </aside>
     </div>
   );
